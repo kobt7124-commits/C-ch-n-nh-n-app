@@ -1,0 +1,6 @@
+{
+  "name": "VinaClip",
+  "description": "Nền tảng chia sẻ video tự làm, bình luận, chia sẻ và quản lý kênh cá nhân hiện đại bằng tiếng Việt",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

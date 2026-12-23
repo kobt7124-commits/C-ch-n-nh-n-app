@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Channel": {
+      "title": "Channel",
+      "description": "Public creator channel profile with display metadata and aggregate counters (no PII).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the channel owner (matches document ID)." },
+        "displayName": { "type": "string", "description": "Public channel name (2-60 chars)." },
+        "handle": { "type": "string", "description": "Unique-style handle without @ prefix (3-32 chars, lowercase letters/digits/._-)." },
+        "bio": { "type": "string", "description": "Optional channel biography (max 300 chars)." },
+        "avatarUrl": { "type": "string", "description": "Optional avatar photo URL or URI (max 500 chars)." },
+        "bannerPreset": { "type": "string", "description": "Optional bundled banner preset identifier (max 64 chars)." },
+        "discoverable": { "type": "boolean", "description": "Whether the channel appears in public creator discovery." },
+        "videosCount": { "type": "integer", "description": "Total number of uploaded videos (>= 0)." },
+        "followersCount": { "type": "integer", "description": "Total number of followers (>= 0)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "displayName", "handle", "discoverable", "videosCount", "followersCount", "createdAt", "updatedAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "User-uploaded DIY video entry with metadata, visibility, and engagement counters.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the uploader." },
+        "channelName": { "type": "string", "description": "Denormalized channel display name." },
+        "channelHandle": { "type": "string", "description": "Denormalized channel handle." },
+        "channelAvatarUrl": { "type": "string", "description": "Optional denormalized avatar URL." },
+        "title": { "type": "string", "description": "Video title (3-120 chars)." },
+        "description": { "type": "string", "description": "Optional video description (max 2000 chars)." },
+        "category": { "type": "string", "enum": ["DIY", "AM_THUC", "DU_LICH", "CONG_NGHE", "AM_NHAC", "HOC_TAP", "DOI_SONG"] },
+        "tags": { "type": "array", "description": "Up to 8 short topic tags." },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "UNLISTED", "PRIVATE"] },
+        "durationSeconds": { "type": "integer", "description": "Video duration in seconds (0-36000)." },
+        "videoUri": { "type": "string", "description": "Optional local picked URI or HTTPS video stream URL (max 1000 chars)." },
+        "thumbnailPreset": { "type": "string", "description": "Preset drawable key for thumbnail fallback (max 64 chars)." },
+        "thumbnailUri": { "type": "string", "description": "Optional picked thumbnail image URI or URL (max 1000 chars)." },
+        "viewsCount": { "type": "integer", "description": "View counter (>= 0)." },
+        "likesCount": { "type": "integer", "description": "Like counter (>= 0)." },
+        "commentsCount": { "type": "integer", "description": "Comment counter (>= 0)." },
+        "sharesCount": { "type": "integer", "description": "Share counter (>= 0)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "channelName", "channelHandle", "title", "category", "tags", "visibility", "durationSeconds", "thumbnailPreset", "viewsCount", "likesCount", "commentsCount", "sharesCount", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User comment on a video with optional pinning by the video owner.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "description": "Parent video ID." },
+        "videoOwnerId": { "type": "string", "description": "Denormalized UID of the video owner for moderation." },
+        "authorId": { "type": "string", "description": "UID of the comment author." },
+        "authorName": { "type": "string", "description": "Display name of the comment author (1-60 chars)." },
+        "authorAvatarUrl": { "type": "string", "description": "Optional author avatar URL (max 500 chars)." },
+        "content": { "type": "string", "description": "Comment text (1-600 chars)." },
+        "pinned": { "type": "boolean", "description": "Whether the comment is pinned by the video owner." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["videoId", "videoOwnerId", "authorId", "authorName", "content", "pinned", "createdAt", "updatedAt"]
+    },
+    "VideoLike": {
+      "title": "VideoLike",
+      "description": "Per-user like marker document on a video.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the user who liked the video." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "FollowingChannel": {
+      "title": "FollowingChannel",
+      "description": "Channel followed by a user.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string", "description": "Followed channel owner UID." },
+        "channelName": { "type": "string", "description": "Snapshot display name of the followed channel." },
+        "channelHandle": { "type": "string", "description": "Snapshot handle of the followed channel." },
+        "channelAvatarUrl": { "type": "string", "description": "Optional snapshot avatar URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["channelId", "channelName", "channelHandle", "createdAt"]
+    },
+    "SavedVideo": {
+      "title": "SavedVideo",
+      "description": "Video bookmarked by a user for later watching.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "description": "Saved video ID." },
+        "title": { "type": "string", "description": "Snapshot title of the video." },
+        "channelName": { "type": "string", "description": "Snapshot channel name." },
+        "thumbnailPreset": { "type": "string", "description": "Preset thumbnail key." },
+        "thumbnailUri": { "type": "string", "description": "Optional thumbnail URI." },
+        "durationSeconds": { "type": "integer", "description": "Video duration in seconds." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["videoId", "title", "channelName", "thumbnailPreset", "durationSeconds", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Public creator channels keyed by owner Firebase Auth UID."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/Video" },
+      "description": "DIY videos shared by creators."
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Real-time comments attached to a video."
+    },
+    "/videos/{videoId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/VideoLike" },
+      "description": "Per-user like state for a video."
+    },
+    "/users/{userId}/following/{channelId}": {
+      "schema": { "$ref": "#/entities/FollowingChannel" },
+      "description": "Private list of creator channels followed by the user."
+    },
+    "/users/{userId}/savedVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/SavedVideo" },
+      "description": "Private list of videos bookmarked by the user."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">VinaClip</string>
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_following">Theo dõi</string>
+    <string name="nav_upload">Đăng video</string>
+    <string name="nav_studio">Kênh</string>
+    <string name="action_sign_in_google">Đăng nhập với Google</string>
+    <string name="action_sign_out">Đăng xuất</string>
+    <string name="action_follow">Theo dõi</string>
+    <string name="action_following">Đang theo dõi</string>
+    <string name="action_share">Chia sẻ</string>
+    <string name="action_like">Thích</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_saved">Đã lưu</string>
+    <string name="action_comment">Bình luận</string>
+    <string name="action_publish">Đăng video</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_save_changes">Lưu thay đổi</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_edit">Chỉnh sửa</string>
+    <string name="hint_search_videos">Tìm kiếm video, kênh, chủ đề...</string>
+    <string name="hint_write_comment">Viết bình luận của bạn...</string>
+    <string name="auth_tagline">Tạo, chia sẻ &amp; kết nối qua video tự làm</string>
+    <string name="auth_subtitle">Đăng tải video sáng tạo, bình luận thời gian thực và quản lý kênh cá nhân ngay trên điện thoại.</string>
+</resources>
